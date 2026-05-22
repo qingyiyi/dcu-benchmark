@@ -1,0 +1,33 @@
+#include "blas1_test_common.hpp"
+
+#include <exception>
+#include <iostream>
+
+// Terminal report fields: elapsed_ms, gflops, relative_error, status.
+
+int main()
+{
+    try
+    {
+        auto call = [](rocblas_handle handle, rocblas_int n, auto x, rocblas_int incx, rocblas_int batch_count, auto result) { return rocblas_sasum_batched(handle, n, x, incx, batch_count, result); };
+        return rocblas_blas1_bench::run_reduction_batched<float, float>(ROCBLAS_OPERATOR_NAME,
+                             ROCBLAS_OPERATOR_PRECISION_PREFIX,
+                             ROCBLAS_OPERATOR_VARIANT, "asum",
+                             call);
+    }
+    catch(const std::exception& ex)
+    {
+        std::cerr << ROCBLAS_OPERATOR_NAME << " failed: " << ex.what() << '\n';
+        rocblas_test::TerminalReport report(ROCBLAS_OPERATOR_NAME,
+                                            "blas1",
+                                            "float",
+                                            "batched",
+                                            "error",
+                                            0.0,
+                                            0.0,
+                                            1.0,
+                                            false);
+        rocblas_test::print_terminal_report(report);
+        return 1;
+    }
+}

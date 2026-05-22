@@ -1,0 +1,56 @@
+# Local workflow/runtime state
+.pipeline/
+.plan-state/
+
+# Build output
+build/
+**/build/
+cmake-build-*/
+
+# CMake generated files
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/CTestTestfile.cmake
+**/DartConfiguration.tcl
+**/Testing/
+compile_commands.json
+
+# Native build products
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Benchmark/test output
+*.log
+*.tmp
+*.temp
+*.csv
+*.tsv
+*.jsonl
+*.prof
+*.trace
+*.rpd
+core
+core.*
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/

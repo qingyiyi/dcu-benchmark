@@ -1,0 +1,33 @@
+#include "blas1_test_common.hpp"
+
+#include <exception>
+#include <iostream>
+
+// Terminal report fields: elapsed_ms, gflops, relative_error, status.
+
+int main()
+{
+    try
+    {
+        auto call = [](rocblas_handle handle, auto d1, auto d2, auto x1, auto y1, auto param) { return rocblas_drotmg(handle, d1, d2, x1, y1, param); };
+        return rocblas_blas1_bench::run_rotmg<double>(ROCBLAS_OPERATOR_NAME,
+                             ROCBLAS_OPERATOR_PRECISION_PREFIX,
+                             ROCBLAS_OPERATOR_VARIANT,
+                             call);
+    }
+    catch(const std::exception& ex)
+    {
+        std::cerr << ROCBLAS_OPERATOR_NAME << " failed: " << ex.what() << '\n';
+        rocblas_test::TerminalReport report(ROCBLAS_OPERATOR_NAME,
+                                            "blas1",
+                                            "double",
+                                            "standard",
+                                            "error",
+                                            0.0,
+                                            0.0,
+                                            1.0,
+                                            false);
+        rocblas_test::print_terminal_report(report);
+        return 1;
+    }
+}
